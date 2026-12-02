@@ -1,0 +1,14 @@
+node_modules/
+.next/
+out/
+dist/
+*.log
+.DS_Store
+
+# local environment files
+server/.env
+web/.env.local
+
+# uploaded menu photos
+server/public/uploads/*
+!server/public/uploads/.gitkeep
