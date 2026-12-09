@@ -1,0 +1,77 @@
+services:
+  mongo:
+    image: mongo:7
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')", "--quiet"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  seed:
+    build: ./server
+    command: ["npm", "run", "seed"]
+    restart: "no"
+    depends_on:
+      mongo:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      MONGO_URI: mongodb://mongo:27017
+      DB_NAME: tabletap
+      REDIS_URL: redis://redis:6379
+      TABLE_TOKEN_SECRET: ${TABLE_TOKEN_SECRET:-tabletap-dev-table-secret}
+      PUBLIC_WEB_URL: http://localhost:3000
+
+  server:
+    build: ./server
+    ports:
+      - "4000:4000"
+    depends_on:
+      mongo:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+      seed:
+        condition: service_completed_successfully
+    environment:
+      PORT: 4000
+      MONGO_URI: mongodb://mongo:27017
+      DB_NAME: tabletap
+      REDIS_URL: redis://redis:6379
+      SESSION_SECRET: ${SESSION_SECRET:-tabletap-dev-session-secret}
+      TABLE_TOKEN_SECRET: ${TABLE_TOKEN_SECRET:-tabletap-dev-table-secret}
+      WEB_ORIGIN: http://localhost:3000
+      PUBLIC_WEB_URL: http://localhost:3000
+      UPLOAD_DIR: public/uploads
+    volumes:
+      - uploads_data:/app/public/uploads
+
+  # Uncomment once web/package.json and web/Dockerfile are added
+  # web:
+  #   build: ./web
+  #   ports:
+  #     - "3000:3000"
+  #   depends_on:
+  #     - server
+  #   environment:
+  #     NEXT_PUBLIC_API_URL: http://localhost:4000
+  #     NEXT_PUBLIC_SOCKET_URL: http://localhost:4000
+
+volumes:
+  mongo_data:
+  uploads_data:

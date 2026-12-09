@@ -57,8 +57,39 @@ Events pushed from the server: `order:new`, `order:updated`, `table:closed`,
 
 ## Running it
 
-Not wired up yet. The API will start with `cd server && npm install && npm start`
-once the routes land; the web app follows.
+### Option 1: Docker Compose (Recommended)
+
+Starts MongoDB, Redis, runs the one-shot seed script, and launches the Express API (with ImageMagick preinstalled):
+
+```bash
+docker compose up --build
+```
+
+> Note: The `web` service in `docker-compose.yml` is currently commented out until `web/package.json` and `web/Dockerfile` are added. Once available, uncomment the `web` service to start the full stack on `http://localhost:3000`.
+
+### Option 2: Manual Local Setup
+
+Make sure local **MongoDB** (`127.0.0.1:27017`), **Redis** (`127.0.0.1:6379`), and **ImageMagick** are installed and running.
+
+```bash
+cd server
+cp .env.example .env
+npm install
+npm run seed
+npm run dev
+```
+
+The API listens on `http://localhost:4000` (health check: `GET /api/health`).
+
+### Seeding & Demo Accounts
+
+Running `npm run seed` resets the database to a clean demo state (1 sample restaurant, 4 categories, 8 menu items, 6 tables with signed QR tokens, and 3 staff accounts) and warms the Redis menu cache. It also prints a sample diner QR URL for Table `T1` in the console.
+
+| Role | Email | Password |
+| --- | --- | --- |
+| Manager | `manager@tabletap.dev` | `password123` |
+| Kitchen | `kitchen@tabletap.dev` | `password123` |
+| Server | `server@tabletap.dev` | `password123` |
 
 ## Working on it
 
