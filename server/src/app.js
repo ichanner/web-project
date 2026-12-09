@@ -6,6 +6,7 @@ import {dbConnection} from './config/mongoConnection.js';
 import {connectRedis} from './config/redisConnection.js';
 import {sessionMiddleware} from './config/session.js';
 import authRoutes from './routes/auth.js';
+import dinerRoutes from './routes/diner.js';
 
 const app = express();
 
@@ -19,6 +20,7 @@ app.get('/api/health', (req, res) => {
 });
 
 app.use('/api/auth', authRoutes);
+app.use('/api/diner', dinerRoutes);
 
 app.use((req, res) => {
   res.status(404).json({error: 'Route not found'});
