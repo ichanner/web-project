@@ -1,10 +1,11 @@
 import {Router} from 'express';
 import {verifyUserCredentials} from '../data/users.js';
 import {requireAuth} from '../middleware/auth.js';
+import {loginRateLimiter} from '../middleware/rateLimit.js';
 
 const router = Router();
 
-router.post('/login', async (req, res, next) => {
+router.post('/login', loginRateLimiter, async (req, res, next) => {
   try {
     const {email, password} = req.body ?? {};
     const user = await verifyUserCredentials(email, password);

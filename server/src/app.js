@@ -4,7 +4,7 @@ import cors from 'cors';
 import {config} from './config/settings.js';
 import {dbConnection} from './config/mongoConnection.js';
 import {connectRedis} from './config/redisConnection.js';
-import {createSessionMiddleware} from './middleware/auth.js';
+import {sessionMiddleware} from './config/session.js';
 import authRoutes from './routes/auth.js';
 
 const app = express();
@@ -12,7 +12,7 @@ const app = express();
 app.set('trust proxy', 1);
 app.use(cors({origin: config.webOrigin, credentials: true}));
 app.use(express.json({limit: '1mb'}));
-app.use(createSessionMiddleware());
+app.use(sessionMiddleware);
 
 app.get('/api/health', (req, res) => {
   res.json({status: 'ok'});

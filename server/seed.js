@@ -80,7 +80,7 @@ const runSeed = async () => {
       categoryId: starters._id,
       name: 'Crispy Calamari',
       description: 'Lightly battered calamari with lemon aioli and marinara.',
-      price: 13.5,
+      price: 1350,
       dietaryTags: [],
       modifiers: [{name: 'Dipping Sauce', options: ['Lemon Aioli', 'Marinara', 'Spicy Mayo']}]
     }),
@@ -89,7 +89,7 @@ const runSeed = async () => {
       categoryId: starters._id,
       name: 'Edamame & Sea Salt',
       description: 'Steamed edamame pods tossed with flaky sea salt.',
-      price: 8.0,
+      price: 800,
       dietaryTags: ['vegan', 'gluten-free'],
       modifiers: [{name: 'Seasoning', options: ['Sea Salt', 'Chili Garlic']}]
     }),
@@ -98,7 +98,7 @@ const runSeed = async () => {
       categoryId: mains._id,
       name: 'Spicy Dan Dan Noodles',
       description: 'Hand-pulled noodles in Sichuan chili sesame sauce with crispy tofu.',
-      price: 17.0,
+      price: 1700,
       dietaryTags: ['vegan', 'spicy'],
       modifiers: [{name: 'Spice Level', options: ['Mild', 'Medium', 'Hot']}]
     }),
@@ -107,7 +107,7 @@ const runSeed = async () => {
       categoryId: mains._id,
       name: 'Herb-Crusted Salmon',
       description: 'Pan-seared Atlantic salmon with roasted asparagus and quinoa.',
-      price: 24.5,
+      price: 2450,
       dietaryTags: ['gluten-free'],
       modifiers: [{name: 'Temperature', options: ['Medium Rare', 'Medium', 'Well Done']}]
     }),
@@ -116,7 +116,7 @@ const runSeed = async () => {
       categoryId: mains._id,
       name: 'Truffle Mushroom Risotto',
       description: 'Creamy arborio rice with wild mushrooms and parmesan.',
-      price: 21.0,
+      price: 2100,
       dietaryTags: ['vegetarian', 'gluten-free'],
       modifiers: [{name: 'Add-ons', options: ['None', 'Extra Parmesan', 'Poached Egg']}]
     }),
@@ -125,7 +125,7 @@ const runSeed = async () => {
       categoryId: desserts._id,
       name: 'Matcha Tiramisu',
       description: 'Mascarpone cream layered with ceremonial matcha sponge.',
-      price: 10.5,
+      price: 1050,
       dietaryTags: ['vegetarian'],
       modifiers: []
     }),
@@ -134,7 +134,7 @@ const runSeed = async () => {
       categoryId: drinks._id,
       name: 'Yuzu Sparkling Lemonade',
       description: 'Fresh yuzu citrus with sparkling mineral water.',
-      price: 6.0,
+      price: 600,
       dietaryTags: ['vegan', 'gluten-free'],
       modifiers: [{name: 'Ice', options: ['Regular Ice', 'Light Ice', 'No Ice']}]
     }),
@@ -143,7 +143,7 @@ const runSeed = async () => {
       categoryId: drinks._id,
       name: 'Iced Oolong Tea',
       description: 'Cold-brewed roasted oolong tea, unsweetened.',
-      price: 5.0,
+      price: 500,
       dietaryTags: ['vegan', 'gluten-free'],
       modifiers: [{name: 'Sweetness', options: ['Unsweetened', '50% Sugar']}]
     })

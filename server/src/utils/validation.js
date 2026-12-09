@@ -82,6 +82,13 @@ export const checkPositiveNumber = (val, varName = 'number', {allowZero = false}
   return val;
 };
 
+export const checkIntegerCents = (val, varName = 'price') => {
+  if (typeof val !== 'number' || !Number.isInteger(val) || val <= 0) {
+    throw new BadInputError(`${varName} must be a positive integer in cents`);
+  }
+  return val;
+};
+
 export const checkBoolean = (val, varName = 'flag') => {
   if (typeof val !== 'boolean') {
     throw new BadInputError(`${varName} must be a boolean`);

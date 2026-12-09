@@ -5,6 +5,7 @@ import {
   NotFoundError,
   checkBoolean,
   checkId,
+  checkIntegerCents,
   checkPositiveNumber,
   checkString,
   checkStringArray
@@ -166,7 +167,7 @@ export const createMenuItem = async ({
   const catObjId = checkId(String(categoryId), 'categoryId');
   const cleanName = checkString(name, 'name', {min: 1, max: 120});
   const cleanDescription = checkString(description, 'description', {max: 500, allowEmpty: true});
-  const cleanPrice = checkPositiveNumber(price, 'price', {allowZero: false});
+  const cleanPrice = checkIntegerCents(price, 'price');
   const cleanTags = checkStringArray(dietaryTags, 'dietaryTags', {allowEmpty: true, maxItems: 10});
   const cleanModifiers = normalizeModifiers(modifiers);
   const available = checkBoolean(isAvailable, 'isAvailable');
@@ -183,7 +184,7 @@ export const createMenuItem = async ({
     categoryId: catObjId,
     name: cleanName,
     description: cleanDescription,
-    price: Number(cleanPrice.toFixed(2)),
+    price: cleanPrice,
     dietaryTags: cleanTags,
     modifiers: cleanModifiers,
     imageUrls,
@@ -223,7 +224,7 @@ export const updateMenuItem = async (itemId, updates) => {
     fields.description = checkString(updates.description, 'description', {max: 500, allowEmpty: true});
   }
   if (updates.price !== undefined) {
-    fields.price = Number(checkPositiveNumber(updates.price, 'price', {allowZero: false}).toFixed(2));
+    fields.price = checkIntegerCents(updates.price, 'price');
   }
   if (updates.dietaryTags !== undefined) {
     fields.dietaryTags = checkStringArray(updates.dietaryTags, 'dietaryTags', {allowEmpty: true, maxItems: 10});
