@@ -69,6 +69,16 @@ export const getOpenServiceRequests = async (restaurantId) => {
   return docs.map(serializeRequest);
 };
 
+export const getServiceRequestById = async (requestId) => {
+  const objId = checkId(String(requestId), 'requestId');
+  const col = await serviceRequests();
+  const doc = await col.findOne({_id: objId});
+  if (!doc) {
+    throw new NotFoundError('Service request not found');
+  }
+  return serializeRequest(doc);
+};
+
 export const acknowledgeServiceRequest = async (requestId) => {
   const objId = checkId(String(requestId), 'requestId');
   const col = await serviceRequests();

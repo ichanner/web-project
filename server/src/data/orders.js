@@ -219,6 +219,44 @@ export const getOrdersByTable = async (tableId, {openOnly = false} = {}) => {
   return docs.map(serializeOrder);
 };
 
+export const getOpenOrdersByRestaurant = async (restaurantId) => {
+  const restObjId = checkId(String(restaurantId), 'restaurantId');
+  const col = await orders();
+  const docs = await col
+    .find({restaurantId: restObjId, status: {$ne: 'closed'}})
+    .sort({createdAt: 1})
+    .toArray();
+  return docs.map(serializeOrder);
+};
+
+export const markOrderServed = async (orderId) => {
+  const orderObjId = checkId(String(orderId), 'orderId');
+  const col = await orders();
+  const existing = await col.findOne({_id: orderObjId});
+  if (!existing) {
+    throw new NotFoundError('Order not found');
+  }
+  if (existing.status === 'closed') {
+    throw new BadInputError('Cannot mark a closed order as served');
+  }
+
+  const servedItems = existing.items.map((item) => ({...item, status: 'served'}));
+  const updated = await col.findOneAndUpdate(
+    {_id: orderObjId},
+    {
+      $set: {
+        items: servedItems,
+        status: 'served',
+        updatedAt: new Date()
+      }
+    },
+    {returnDocument: 'after'}
+  );
+
+  await listRemove(kitchenQueueKey(existing.restaurantId.toString()), orderObjId.toString());
+  return serializeOrder(updated);
+};
+
 export const updateOrderItemStatus = async (orderId, itemId, newStatus) => {
   const orderObjId = checkId(String(orderId), 'orderId');
   const itemObjId = checkId(String(itemId), 'itemId');

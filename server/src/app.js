@@ -7,6 +7,11 @@ import {connectRedis} from './config/redisConnection.js';
 import {sessionMiddleware} from './config/session.js';
 import authRoutes from './routes/auth.js';
 import dinerRoutes from './routes/diner.js';
+import floorRoutes from './routes/floor.js';
+import kitchenRoutes from './routes/kitchen.js';
+import ordersRoutes from './routes/orders.js';
+import requestsRoutes from './routes/requests.js';
+import tablesRoutes from './routes/tables.js';
 
 const app = express();
 
@@ -21,6 +26,11 @@ app.get('/api/health', (req, res) => {
 
 app.use('/api/auth', authRoutes);
 app.use('/api/diner', dinerRoutes);
+app.use('/api/kitchen', kitchenRoutes);
+app.use('/api/orders', ordersRoutes);
+app.use('/api/floor', floorRoutes);
+app.use('/api/tables', tablesRoutes);
+app.use('/api/requests', requestsRoutes);
 
 app.use((req, res) => {
   res.status(404).json({error: 'Route not found'});
