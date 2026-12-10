@@ -5,6 +5,7 @@ import {config} from './config/settings.js';
 import {dbConnection} from './config/mongoConnection.js';
 import {connectRedis} from './config/redisConnection.js';
 import {sessionMiddleware} from './config/session.js';
+import analyticsRoutes from './routes/analytics.js';
 import authRoutes from './routes/auth.js';
 import dinerRoutes from './routes/diner.js';
 import floorRoutes from './routes/floor.js';
@@ -31,6 +32,7 @@ app.use('/api/orders', ordersRoutes);
 app.use('/api/floor', floorRoutes);
 app.use('/api/tables', tablesRoutes);
 app.use('/api/requests', requestsRoutes);
+app.use('/api/analytics', analyticsRoutes);
 
 app.use((req, res) => {
   res.status(404).json({error: 'Route not found'});
