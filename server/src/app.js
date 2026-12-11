@@ -1,4 +1,5 @@
 import http from 'http';
+import path from 'path';
 import express from 'express';
 import cors from 'cors';
 import {config} from './config/settings.js';
@@ -7,11 +8,14 @@ import {connectRedis} from './config/redisConnection.js';
 import {sessionMiddleware} from './config/session.js';
 import analyticsRoutes from './routes/analytics.js';
 import authRoutes from './routes/auth.js';
+import categoriesRoutes from './routes/categories.js';
 import dinerRoutes from './routes/diner.js';
 import floorRoutes from './routes/floor.js';
 import kitchenRoutes from './routes/kitchen.js';
+import menuItemsRoutes from './routes/menuItems.js';
 import ordersRoutes from './routes/orders.js';
 import requestsRoutes from './routes/requests.js';
+import staffRoutes from './routes/staff.js';
 import tablesRoutes from './routes/tables.js';
 
 const app = express();
@@ -20,6 +24,7 @@ app.set('trust proxy', 1);
 app.use(cors({origin: config.webOrigin, credentials: true}));
 app.use(express.json({limit: '1mb'}));
 app.use(sessionMiddleware);
+app.use('/uploads', express.static(path.join(config.serverRoot, config.uploadDir)));
 
 app.get('/api/health', (req, res) => {
   res.json({status: 'ok'});
@@ -32,6 +37,9 @@ app.use('/api/orders', ordersRoutes);
 app.use('/api/floor', floorRoutes);
 app.use('/api/tables', tablesRoutes);
 app.use('/api/requests', requestsRoutes);
+app.use('/api/categories', categoriesRoutes);
+app.use('/api/menu-items', menuItemsRoutes);
+app.use('/api/staff', staffRoutes);
 app.use('/api/analytics', analyticsRoutes);
 
 app.use((req, res) => {
